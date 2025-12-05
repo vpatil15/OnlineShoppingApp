@@ -1,0 +1,46 @@
+<h1>Shop Catalog</h1>
+
+<%= form_with url: items_path, method: :get, local: true do %>
+  <%= label_tag :search, 'Search Items:' %>
+  <%= text_field_tag :search, params[:search] %>
+  <%= submit_tag 'Search' %>
+<% end %>
+
+<p>
+  <%= link_to 'View Cart', '/cart' %>
+  <% if session[:cart].present? && session[:cart].any? %>
+    | <%= link_to 'Checkout', new_order_path %>
+  <% end %>
+  <% if admin_signed_in? %>
+    | <%= link_to 'Add New Item', new_item_path %>
+  <% end %>
+</p>
+
+<% if flash[:notice] %>
+  <p style="color: green"><%= flash[:notice] %></p>
+<% end %>
+<% if flash[:alert] %>
+  <p style="color: red"><%= flash[:alert] %></p>
+<% end %>
+
+<ul>
+  <% @items.each do |item| %>
+    <li>
+      <%= link_to item.name, item_path(item) %> - $<%= item.price %>
+      <br>
+      <%= truncate(item.description, length: 100) %>
+      <br>
+      <% if item.image_url.present? %>
+        <%= image_tag(item.image_url, width: 100) %>
+      <% end %>
+      <% if admin_signed_in? %>
+        <br>
+        <%= link_to 'Edit', edit_item_path(item) %> |
+        <%= button_to 'Delete', item_path(item), method: :delete, data: { confirm: 'Are you sure?' }, form: { style: 'display:inline' } %>
+      <% end %>
+      <% unless admin_signed_in? %>
+        <%= button_to 'Add to Cart', add_to_cart_path(item), method: :post, form: { style: 'display:inline' } %>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

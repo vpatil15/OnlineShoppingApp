@@ -1,0 +1,9 @@
+<h1>Admin Dashboard</h1>
+<p>Welcome, Admin!</p>
+<%= link_to 'Logout', admin_logout_path, method: :delete %>
+<h2>Book Catalog</h2>
+<ul>
+  <% @books.each do |book| %>
+    <li><%= book.title %> by <%= book.author %> - $<%= book.price %></li>
+  <% end %>
+</ul>

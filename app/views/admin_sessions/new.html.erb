@@ -1,0 +1,9 @@
+<h1>Admin Login</h1>
+<%= form_with url: admin_login_path, method: :post, local: true do %>
+  <p>Username: <%= text_field_tag :username %></p>
+  <p>Password: <%= password_field_tag :password %></p>
+  <%= submit_tag 'Login' %>
+<% end %>
+<% if flash[:alert] %>
+  <p style="color:red"><%= flash[:alert] %></p>
+<% end %>

@@ -1,0 +1,15 @@
+<h1>My Orders</h1>
+<% if @orders.any? %>
+  <ul>
+    <% @orders.each do |order| %>
+      <li>
+        <strong>Order #<%= order.id %></strong> - <%= order.created_at.strftime('%Y-%m-%d %H:%M') %>
+        <br>
+        <%= link_to 'View Details', order_path(order) %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>You have no previous orders.</p>
+<% end %>
+<%= link_to 'Back to Shop', items_path %>

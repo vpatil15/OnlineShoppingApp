@@ -1,0 +1,10 @@
+<h1><%= @item.name %></h1>
+<p><strong>Price:</strong> $<%= @item.price %></p>
+<p><strong>Description:</strong> <%= @item.description %></p>
+<% if @item.image_url.present? %>
+  <%= image_tag(@item.image_url, width: 200) %>
+<% end %>
+<% unless admin_signed_in? %>
+  <%= button_to 'Add to Cart', add_to_cart_path(@item), method: :post %>
+<% end %>
+<%= link_to 'Back to Catalog', items_path %>

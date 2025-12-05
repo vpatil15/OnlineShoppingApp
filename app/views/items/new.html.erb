@@ -1,0 +1,26 @@
+<h1>New Item</h1>
+<%= form_with model: @item do |f| %>
+  <p>Name: <%= f.text_field :name %></p>
+  <p>Description: <%= f.text_area :description %></p>
+  <p>Price: <%= f.number_field :price, step: 0.01 %></p>
+  <p>Image URL: <%= f.text_field :image_url, id: 'image_url_field' %></p>
+  <div id="image_preview"></div>
+  <%= f.submit 'Create Item' %>
+<% end %>
+<%= link_to 'Back to Catalog', items_path %>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var field = document.getElementById('image_url_field');
+    var preview = document.getElementById('image_preview');
+    if (field) {
+      field.addEventListener('input', function() {
+        var url = field.value;
+        if (url.match(/^https?:\/\/.+\.(jpg|jpeg|png|gif|webp)(\?.*)?$/i)) {
+          preview.innerHTML = '<img src="' + url + '" width="150">';
+        } else {
+          preview.innerHTML = '';
+        }
+      });
+    }
+  });
+</script>

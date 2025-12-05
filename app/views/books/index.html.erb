@@ -1,0 +1,33 @@
+<h1>Book Catalog</h1>
+<%= form_with url: books_path, method: :get, local: true do %>
+  <%= label_tag :search, 'Search Books:' %>
+  <%= text_field_tag :search, params[:search] %>
+  <%= submit_tag 'Search' %>
+<% end %>
+<p>
+  <%= link_to 'View Cart', '/cart' %>
+  <% if session[:cart].present? && session[:cart].any? %>
+    | <%= link_to 'Checkout', new_order_path %>
+  <% end %>
+  <% if admin_signed_in? %>
+    | <%= link_to 'Add New Book', new_book_path %>
+  <% end %>
+</p>
+<ul>
+  <% @books.each do |book| %>
+    <li>
+      <%= link_to book.title, book_path(book) %> by <%= book.author %> - $<%= book.price %>
+      <br>
+      <%= truncate(book.description, length: 100) %>
+      <br>
+      <% if book.image_url.present? %>
+        <%= image_tag(book.image_url, width: 100) %>
+      <% end %>
+      <% if admin_signed_in? %>
+        <br>
+        <%= link_to 'Edit', edit_book_path(book) %> |
+        <%= button_to 'Delete', book_path(book), method: :delete, data: { confirm: 'Are you sure?' }, form: { style: 'display:inline' } %>
+      <% end %>
+    </li>
+  <% end %>
+</ul>
