@@ -13,6 +13,6 @@ class CartsController < ApplicationController
   end
 
   def show
-    @cart_items = Item.find(session[:cart] || [])
+    @cart_items = Item.where(id: session[:cart] || [])
   end
 end

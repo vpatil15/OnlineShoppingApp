@@ -1,4 +1,6 @@
 class OrdersController < ApplicationController
+  before_action :authenticate_user!, only: [:new, :create, :index]
+
   def new
     @cart_items = Item.find(session[:cart] || [])
     @order = Order.new
