@@ -9,7 +9,7 @@ class CartsController < ApplicationController
   def remove
     session[:cart] ||= []
     session[:cart].delete(params[:id].to_i)
-    redirect_to cart_path, notice: 'Item removed from cart.'
+    redirect_to cart_path, notice: "Item removed from cart."
   end
 
   def show

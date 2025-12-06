@@ -1,9 +1,20 @@
-<h1>Admin Login</h1>
-<%= form_with url: admin_login_path, method: :post, local: true do %>
-  <p>Username: <%= text_field_tag :username %></p>
-  <p>Password: <%= password_field_tag :password %></p>
-  <%= submit_tag 'Login' %>
-<% end %>
-<% if flash[:alert] %>
-  <p style="color:red"><%= flash[:alert] %></p>
-<% end %>
+<div class="container">
+  <h1>Admin Login</h1>
+  <p>Enter your admin credentials to access the dashboard.</p>
+  <%= form_with url: admin_login_path, method: :post, local: true do %>
+    <div class="field">
+      <%= label_tag :username, "Username" %><br />
+      <%= text_field_tag :username, nil, placeholder: "Admin username" %>
+    </div>
+    <div class="field">
+      <%= label_tag :password, "Password" %><br />
+      <%= password_field_tag :password, nil, placeholder: "Admin password" %>
+    </div>
+    <div class="actions">
+      <%= submit_tag "Login", class: "btn" %>
+    </div>
+  <% end %>
+  <% if flash[:alert] %>
+    <p style="color:red"><%= flash[:alert] %></p>
+  <% end %>
+</div>

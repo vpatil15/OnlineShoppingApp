@@ -3,11 +3,11 @@ class AdminSessionsController < ApplicationController
   end
 
   def create
-    if params[:username] == 'admin' && params[:password] == 'password'
+    if params[:username] == "admin" && params[:password] == "password"
       session[:admin] = true
       redirect_to admin_path
     else
-      flash.now[:alert] = 'Invalid credentials'
+      flash.now[:alert] = "Invalid credentials"
       render :new
     end
   end

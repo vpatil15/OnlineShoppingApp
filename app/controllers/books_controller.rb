@@ -4,7 +4,7 @@ class BooksController < ApplicationController
   def index
     if params[:search].present?
       query = "%#{params[:search]}%"
-      @books = Book.where('title LIKE ? OR description LIKE ?', query, query)
+      @books = Book.where("title LIKE ? OR description LIKE ?", query, query)
     else
       @books = Book.all
     end
@@ -21,7 +21,7 @@ class BooksController < ApplicationController
   def create
     @book = Book.new(book_params)
     if @book.save
-      redirect_to @book, notice: 'Book created successfully.'
+      redirect_to @book, notice: "Book created successfully."
     else
       render :new
     end
@@ -34,7 +34,7 @@ class BooksController < ApplicationController
   def update
     @book = Book.find(params[:id])
     if @book.update(book_params)
-      redirect_to @book, notice: 'Book updated successfully.'
+      redirect_to @book, notice: "Book updated successfully."
     else
       render :edit
     end
@@ -43,7 +43,7 @@ class BooksController < ApplicationController
   def destroy
     @book = Book.find(params[:id])
     @book.destroy
-    redirect_to books_path, notice: 'Book deleted.'
+    redirect_to books_path, notice: "Book deleted."
   end
 
   private

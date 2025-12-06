@@ -21,7 +21,7 @@ class OrdersController < ApplicationController
 
   def show
     @order = Order.find(params[:id])
-    @items = Item.find(@order.item_ids.split(','))
+    @items = Item.where(id: @order.item_ids.split(','))
   end
 
   def index
