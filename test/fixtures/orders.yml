@@ -4,10 +4,10 @@ one:
   name: MyString
   address: MyString
   email: MyString
-  book_ids: MyText
+  item_ids: MyText
 
 two:
   name: MyString
   address: MyString
   email: MyString
-  book_ids: MyText
+  item_ids: MyText
