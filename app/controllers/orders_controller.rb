@@ -8,11 +8,11 @@ class OrdersController < ApplicationController
 
   def create
     @order = Order.new(order_params)
-    @order.item_ids = (session[:cart] || []).join(',')
+    @order.item_ids = (session[:cart] || []).join(",")
     @order.user_id = current_user&.id
     if @order.save
       session[:cart] = []
-      redirect_to order_path(@order), notice: 'Order placed successfully!'
+      redirect_to order_path(@order), notice: "Order placed successfully!"
     else
       @cart_items = Item.find(session[:cart] || [])
       render :new
@@ -21,7 +21,7 @@ class OrdersController < ApplicationController
 
   def show
     @order = Order.find(params[:id])
-    @items = Item.where(id: @order.item_ids.split(','))
+    @items = Item.where(id: @order.item_ids.split(","))
   end
 
   def index

@@ -27,19 +27,22 @@
   <body>
     <%= yield %>
     <p>
+      <!-- User navigation -->
       <% if user_signed_in? %>
         Logged in as <%= current_user.email %> |
-        <%= button_to 'Logout', destroy_user_session_path, method: :delete, form: { style: 'display:inline' } %> |
-        <%= link_to 'My Orders', my_orders_path %>
+        <%= button_to "Logout", destroy_user_session_path, method: :delete, form: { style: "display:inline" } %> |
+        <%= link_to "My Orders", my_orders_path %>
       <% else %>
-        <%= link_to 'Login', new_user_session_path %> |
-        <%= link_to 'Sign Up', new_user_registration_path %>
+        <%= link_to "User Login", new_user_session_path %> |
+        <%= link_to "User Sign Up", new_user_registration_path %>
       <% end %>
+      <!-- Admin navigation -->
       <% if admin_signed_in? %>
         (Admin: <%= current_admin.email %>) |
-        <%= button_to 'Admin Logout', destroy_admin_session_path, method: :delete, form: { style: 'display:inline' } %>
+        <%= button_to "Admin Logout", destroy_admin_session_path, method: :delete, form: { style: "display:inline" } %>
       <% else %>
-        <%= link_to 'Admin Login', new_admin_session_path %>
+        <%= link_to "Admin Login", new_admin_session_path %> |
+        <%= link_to "Admin Sign Up", new_admin_registration_path %>
       <% end %>
     </p>
   </body>
