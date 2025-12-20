@@ -1,12 +1,21 @@
 require "test_helper"
 
 class ItemsControllerTest < ActionDispatch::IntegrationTest
+  include Devise::Test::IntegrationHelpers
+
+  setup do
+    @admin = admins(:one)
+    sign_in @admin
+  end
+
   test "should get index" do
+    sign_out @admin # index is public
     get items_url
     assert_response :success
   end
 
   test "should get show" do
+    sign_out @admin # show is public
     get item_url(items(:one))
     assert_response :success
   end

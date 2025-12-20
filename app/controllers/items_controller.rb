@@ -1,5 +1,6 @@
 class ItemsController < ApplicationController
   before_action :authenticate_admin!, only: [ :new, :create, :edit, :update, :destroy ]
+  before_action :find_item, only: [:show, :edit, :update, :destroy]
 
   def index
     if params[:search].present?
@@ -11,7 +12,7 @@ class ItemsController < ApplicationController
   end
 
   def show
-    @item = Item.find(params[:id])
+    # @item is set by before_action
   end
 
   def new
@@ -29,11 +30,10 @@ class ItemsController < ApplicationController
   end
 
   def edit
-    @item = Item.find(params[:id])
+    # @item is set by before_action
   end
 
   def update
-    @item = Item.find(params[:id])
     if @item.update(item_params)
       redirect_to items_path, notice: "Item updated successfully."
     else
@@ -43,12 +43,15 @@ class ItemsController < ApplicationController
   end
 
   def destroy
-    @item = Item.find(params[:id])
     @item.destroy
     redirect_to items_path, notice: "Item deleted."
   end
 
   private
+  def find_item
+    @item = Item.find(params[:id])
+  end
+
   def item_params
     params.require(:item).permit(:name, :description, :price, :image_url)
   end

@@ -1,11 +1,5 @@
 Rails.application.routes.draw do
-  get "items/index"
-  get "items/show"
-  get "items/new"
-  get "items/create"
-  get "items/edit"
-  get "items/update"
-  get "items/destroy"
+  # Remove redundant explicit item routes (resources covers all RESTful routes)
   root "items#index"
   resources :items
   resources :books
@@ -14,15 +8,16 @@ Rails.application.routes.draw do
   devise_scope :user do
     get "users/sign_out", to: "devise/sessions#destroy"
   end
-  post "add_to_cart/:id", to: "carts#add", as: "add_to_cart"
-  delete "remove_from_cart/:id", to: "carts#remove", as: "remove_from_cart"
-  get "cart", to: "carts#show", as: "cart"
-  resources :orders, only: [ :new, :create, :show, :index ]
-  get "my_orders", to: "orders#index", as: "my_orders"
-  get "admin", to: "admin#index", as: "admin"
-  get "admin/login", to: "admin_sessions#new", as: "admin_login"
+  post "add_to_cart/:id", to: "carts#add", as: :add_to_cart
+  delete "remove_from_cart/:id", to: "carts#remove", as: :remove_from_cart
+  get "cart", to: "carts#show", as: :cart
+  resources :orders, only: [:new, :create, :show, :index]
+  get "my_orders", to: "orders#index", as: :my_orders
+  get "admin", to: "admin#index", as: :admin
+  get "admin/login", to: "admin_sessions#new", as: :admin_login
   post "admin/login", to: "admin_sessions#create"
-  delete "admin/logout", to: "admin_sessions#destroy", as: "admin_logout"
+  delete "admin/logout", to: "admin_sessions#destroy", as: :admin_logout
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
