@@ -1,13 +1,13 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  name: MyString
-  description: MyText
-  price: 9.99
-  image_url: MyString
+  name: "Item One"
+  description: "Desc of Item One"
+  price: 19.99
+  image_url: "item1.jpg"
 
 two:
-  name: MyString
-  description: MyText
-  price: 9.99
-  image_url: MyString
+  name: "Item Two"
+  description: "Desc of Item Two"
+  price: 29.99
+  image_url: "item2.jpg"

@@ -1,15 +1,15 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  title: MyString
-  author: MyString
-  description: MyText
+  title: "Book Title One"
+  author: "Author One"
+  description: "A book summary for one."
   price: 9.99
-  image_url: MyString
+  image_url: "book1.jpg"
 
 two:
-  title: MyString
-  author: MyString
-  description: MyText
-  price: 9.99
-  image_url: MyString
+  title: "Book Title Two"
+  author: "Author Two"
+  description: "A book summary for two."
+  price: 14.99
+  image_url: "book2.jpg"

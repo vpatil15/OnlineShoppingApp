@@ -1,13 +1,13 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  name: MyString
-  address: MyString
-  email: MyString
-  item_ids: MyText
+  name: "OrderTest One"
+  address: "123 Main St"
+  email: "order1@example.com"
+  item_ids: "1,2"
 
 two:
-  name: MyString
-  address: MyString
-  email: MyString
-  item_ids: MyText
+  name: "OrderTest Two"
+  address: "456 Side St"
+  email: "order2@example.com"
+  item_ids: "2,3"
