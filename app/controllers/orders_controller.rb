@@ -25,6 +25,7 @@ class OrdersController < ApplicationController
 
   def show
     @order = Order.find(params[:id])
+    @items = Item.where(id: @order.item_ids.to_s.split(","))
   end
 
   private

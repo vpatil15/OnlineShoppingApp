@@ -2,11 +2,15 @@
 <p>Thank you, <%= @order.name %>!</p>
 <p>Your order has been placed.</p>
 <p>Items ordered:</p>
-<ul>
-  <% @items.each do |item| %>
-    <li><%= item.name %> - $<%= item.price %></li>
-  <% end %>
-</ul>
+<% if @items.present? %>
+  <ul>
+    <% @items.each do |item| %>
+      <li><%= item.name %> - $<%= item.price %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No items found for this order.</p>
+<% end %>
 <p>Shipping to: <%= @order.address %></p>
 <p>Confirmation sent to: <%= @order.email %></p>
 <%= link_to 'Continue Shopping', items_path %>
