@@ -1,18 +1,20 @@
 <h1>Shop Catalog</h1>
 
-<%= form_with url: items_path, method: :get, local: true do %>
-  <%= label_tag :search, 'Search Items:' %>
-  <%= text_field_tag :search, params[:search] %>
-  <%= submit_tag 'Search' %>
-<% end %>
+<div class="search-bar">
+  <%= form_with url: items_path, method: :get, local: true do %>
+    <%= label_tag :search, 'Search Items:' %>
+    <%= text_field_tag :search, params[:search] %>
+    <%= submit_tag 'Search', class: 'btn-main' %>
+  <% end %>
+</div>
 
 <p>
-  <%= link_to 'View Cart', '/cart' %>
+  <%= link_to 'View Cart', '/cart', class: 'btn-main' %>
   <% if session[:cart].present? && session[:cart].any? %>
-    | <%= link_to 'Checkout', new_order_path %>
+    <%= link_to 'Checkout', new_order_path, class: 'btn-main' %>
   <% end %>
   <% if admin_signed_in? %>
-    | <%= link_to 'Add New Item', new_item_path %>
+    <%= link_to 'Add New Item', new_item_path, class: 'btn-main' %>
   <% end %>
 </p>
 
@@ -23,24 +25,22 @@
   <p style="color: red"><%= flash[:alert] %></p>
 <% end %>
 
-<ul>
+<div class="catalog-grid">
   <% @items.each do |item| %>
-    <li>
-      <%= link_to item.name, item_path(item) %> - $<%= item.price %>
-      <br>
-      <%= truncate(item.description, length: 100) %>
-      <br>
+    <div class="product-card">
       <% if item.image_url.present? %>
-        <%= image_tag(item.image_url, width: 100) %>
+        <%= image_tag(item.image_url, width: 160, height: 160) %>
       <% end %>
+      <h2><%= link_to item.name, item_path(item) %></h2>
+      <div class="price">$<%= item.price %></div>
+      <p><%= truncate(item.description, length: 100) %></p>
       <% if admin_signed_in? %>
-        <br>
-        <%= link_to 'Edit', edit_item_path(item) %> |
-        <%= button_to 'Delete', item_path(item), method: :delete, data: { confirm: 'Are you sure?' }, form: { style: 'display:inline' } %>
+        <%= link_to 'Edit', edit_item_path(item), class: 'btn-main' %>
+        <%= button_to 'Delete', item_path(item), method: :delete, data: { confirm: 'Are you sure?' }, form: { style: 'display:inline' }, class: 'btn-main' %>
       <% end %>
       <% unless admin_signed_in? %>
-        <%= button_to 'Add to Cart', add_to_cart_path(item), method: :post, form: { style: 'display:inline' } %>
+        <%= button_to 'Add to Cart', add_to_cart_path(item), method: :post, class: 'btn-main' %>
       <% end %>
-    </li>
+    </div>
   <% end %>
-</ul>
+</div>

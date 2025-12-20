@@ -1,17 +1,21 @@
-<div class="container">
+<div class="fancy-auth-card">
+  <div class="fancy-auth-icon">
+    <svg width="48" height="48" fill="none" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#ffe082" fill-opacity="0.18"/><rect x="14" y="14" width="20" height="20" rx="5" fill="#2d6cdf"/><path d="M24 20v6" stroke="#ffe082" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="29" r="1.5" fill="#ffe082"/></svg>
+  </div>
   <h1>Admin Login</h1>
-  <p>Enter your admin credentials to access the dashboard.</p>
+  <p class="fancy-auth-desc">Enter your admin credentials to access the dashboard.</p>
   <%= form_with url: admin_login_path, method: :post, local: true do %>
-    <div class="field">
-      <%= label_tag :username, "Username" %><br />
-      <%= text_field_tag :username, nil, placeholder: "Admin username" %>
+    <div class="fancy-field">
+      <%= label_tag :email, "Email" %>
+      <%= email_field_tag :email, nil, placeholder: "Admin email" %>
     </div>
-    <div class="field">
-      <%= label_tag :password, "Password" %><br />
+    <hr class="fancy-divider" />
+    <div class="fancy-field">
+      <%= label_tag :password, "Password" %>
       <%= password_field_tag :password, nil, placeholder: "Admin password" %>
     </div>
-    <div class="actions">
-      <%= submit_tag "Login", class: "btn" %>
+    <div class="fancy-actions">
+      <%= submit_tag "Login", class: "btn-main" %>
     </div>
   <% end %>
   <% if flash[:alert] %>

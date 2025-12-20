@@ -1,10 +1,10 @@
 class ItemsController < ApplicationController
-  before_action :authenticate_admin!, only: [ :new, :create, :edit, :update, :destroy ]
+  before_action :authenticate_admin!, only: [:new, :create, :edit, :update, :destroy]
 
   def index
     if params[:search].present?
       query = "%#{params[:search]}%"
-      @items = Item.where("name LIKE ? OR description LIKE ?", query, query)
+      @items = Item.where('name LIKE ? OR description LIKE ?', query, query)
     else
       @items = Item.all.order(created_at: :desc)
     end
@@ -21,9 +21,9 @@ class ItemsController < ApplicationController
   def create
     @item = Item.new(item_params)
     if @item.save
-      redirect_to items_path, notice: "Item created successfully."
+      redirect_to items_path, notice: 'Item created successfully.'
     else
-      flash.now[:alert] = @item.errors.full_messages.join(", ")
+      flash.now[:alert] = @item.errors.full_messages.join(', ')
       render :new
     end
   end
@@ -35,9 +35,9 @@ class ItemsController < ApplicationController
   def update
     @item = Item.find(params[:id])
     if @item.update(item_params)
-      redirect_to items_path, notice: "Item updated successfully."
+      redirect_to items_path, notice: 'Item updated successfully.'
     else
-      flash.now[:alert] = @item.errors.full_messages.join(", ")
+      flash.now[:alert] = @item.errors.full_messages.join(', ')
       render :edit
     end
   end
@@ -45,7 +45,7 @@ class ItemsController < ApplicationController
   def destroy
     @item = Item.find(params[:id])
     @item.destroy
-    redirect_to items_path, notice: "Item deleted."
+    redirect_to items_path, notice: 'Item deleted.'
   end
 
   private

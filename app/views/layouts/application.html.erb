@@ -21,29 +21,49 @@
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag "basic", media: "all" %>
+    <%= stylesheet_link_tag "fancy", media: "all" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
-    <%= yield %>
-    <p>
-      <!-- User navigation -->
-      <% if user_signed_in? %>
-        Logged in as <%= current_user.email %> |
-        <%= button_to "Logout", destroy_user_session_path, method: :delete, form: { style: "display:inline" } %> |
-        <%= link_to "My Orders", my_orders_path %>
-      <% else %>
-        <%= link_to "User Login", new_user_session_path %> |
-        <%= link_to "User Sign Up", new_user_registration_path %>
-      <% end %>
-      <!-- Admin navigation -->
-      <% if admin_signed_in? %>
-        (Admin: <%= current_admin.email %>) |
-        <%= button_to "Admin Logout", destroy_admin_session_path, method: :delete, form: { style: "display:inline" } %>
-      <% else %>
-        <%= link_to "Admin Login", new_admin_session_path %> |
-        <%= link_to "Admin Sign Up", new_admin_registration_path %>
-      <% end %>
-    </p>
+    <header>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <span style="display: flex; align-items: center; gap: 12px;">
+          <!-- Shopping cart SVG icon -->
+          <svg width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#fff" fill-opacity="0.18"/><path d="M14 14h2l2.68 13.39a2 2 0 0 0 2 1.61h10.72a2 2 0 0 0 2-1.61L38 18H18" stroke="#2d6cdf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="38" r="2" fill="#2d6cdf"/><circle cx="32" cy="38" r="2" fill="#2d6cdf"/></svg>
+          <h1 style="margin: 0;">Shopping App</h1>
+          <!-- Sparkle SVG icon -->
+          <svg width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M16 2v6M16 24v6M2 16h6M24 16h6M7.76 7.76l4.24 4.24M20 20l4.24 4.24M7.76 24.24l4.24-4.24M20 12l4.24-4.24" stroke="#ffe082" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <!-- Hero/cover image -->
+        <img src="https://images.unsplash.com/photo-1515168833906-d2a3b82b302b?auto=format&fit=crop&w=600&q=80" alt="Shopping Hero" style="width: 100%; max-width: 420px; border-radius: 18px; box-shadow: 0 4px 32px rgba(44,108,223,0.13); margin-top: 10px; margin-bottom: 8px; object-fit: cover;" />
+      </div>
+      <nav>
+        <% if user_signed_in? %>
+          <span title="User"><svg width="20" height="20" fill="none" viewBox="0 0 20 20"><circle cx="10" cy="6" r="4" stroke="#fff" stroke-width="1.5"/><path d="M2 18c0-2.21 3.58-4 8-4s8 1.79 8 4" stroke="#fff" stroke-width="1.5"/></svg></span>
+          Logged in as <%= current_user.email %> |
+          <%= button_to "Logout", destroy_user_session_path, method: :delete, form: { style: "display:inline" } %> |
+          <%= link_to "My Orders", my_orders_path %>
+        <% else %>
+          <%= link_to raw('<svg width="20" height="20" fill="none" viewBox="0 0 20 20"><circle cx="10" cy="6" r="4" stroke="#fff" stroke-width="1.5"/><path d="M2 18c0-2.21 3.58-4 8-4s8 1.79 8 4" stroke="#fff" stroke-width="1.5"/></svg> User Login'), new_user_session_path %> |
+          <%= link_to "User Sign Up", new_user_registration_path %>
+        <% end %>
+        <% if admin_signed_in? %>
+          | <span title="Admin"><svg width="20" height="20" fill="none" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3" stroke="#ffe082" stroke-width="1.5"/><path d="M10 7v3" stroke="#ffe082" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="13" r="1" fill="#ffe082"/></svg></span>
+          Logged in as Admin <%= current_admin.email %>
+          <%= button_to "Logout", destroy_admin_session_path, method: :delete, form: { style: "display:inline" } %>
+        <% else %>
+          | <%= link_to raw('<svg width="20" height="20" fill="none" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3" stroke="#ffe082" stroke-width="1.5"/><path d="M10 7v3" stroke="#ffe082" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="13" r="1" fill="#ffe082"/></svg> Admin Login'), admin_login_path %>
+        <% end %>
+        | <%= link_to raw('<svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M2 10h16M10 2v16" stroke="#fff" stroke-width="1.5"/></svg> Shop'), items_path %>
+        | <%= link_to raw('<svg width="20" height="20" fill="none" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" stroke="#fff" stroke-width="1.5"/><path d="M6 10l2 2 4-4" stroke="#fff" stroke-width="1.5"/></svg> Cart'), cart_path %>
+      </nav>
+    </header>
+    <main style="min-height: 80vh;">
+      <%= yield %>
+    </main>
+    <footer>
+      &copy; <%= Time.current.year %> Shopping App. All rights reserved.
+    </footer>
   </body>
 </html>

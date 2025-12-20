@@ -1,25 +1,30 @@
-<div class="container">
+<div class="fancy-auth-card">
+  <div class="fancy-auth-icon">
+    <svg width="48" height="48" fill="none" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#6a8dff" fill-opacity="0.12"/><path d="M24 14a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 16c-6.075 0-11 2.239-11 5v3h22v-3c0-2.761-4.925-5-11-5z" fill="#6a8dff"/></svg>
+  </div>
   <h2>Sign up</h2>
-  <p>Create your account to start shopping!</p>
+  <p class="fancy-auth-desc">Create your account to start shopping!</p>
   <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
     <%= render "devise/shared/error_messages", resource: resource %>
-    <div class="field">
-      <%= f.label :email %><br />
+    <div class="fancy-field">
+      <%= f.label :email %>
       <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: "Enter your email" %>
     </div>
-    <div class="field">
+    <hr class="fancy-divider" />
+    <div class="fancy-field">
       <%= f.label :password %>
       <% if @minimum_password_length %>
-        <em>(<%= @minimum_password_length %> characters minimum)</em>
-      <% end %><br />
+        <span class="fancy-hint">(<%= @minimum_password_length %> characters minimum)</span>
+      <% end %>
       <%= f.password_field :password, autocomplete: "new-password", placeholder: "Create a password" %>
     </div>
-    <div class="field">
-      <%= f.label :password_confirmation %><br />
+    <hr class="fancy-divider" />
+    <div class="fancy-field">
+      <%= f.label :password_confirmation %>
       <%= f.password_field :password_confirmation, autocomplete: "new-password", placeholder: "Confirm password" %>
     </div>
-    <div class="actions">
-      <%= f.submit "Sign up", class: "btn" %>
+    <div class="fancy-actions">
+      <%= f.submit "Sign up", class: "btn-main" %>
     </div>
   <% end %>
   <%= render "devise/shared/links" %>

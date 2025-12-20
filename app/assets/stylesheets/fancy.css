@@ -1,0 +1,253 @@
+/* Fancy Shopping App Styles */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(120deg, #f8fafc 0%, #e0e7ef 100%);
+  color: #222;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+header {
+  background: linear-gradient(90deg, #2d6cdf 60%, #6a8dff 100%);
+  color: #fff;
+  padding: 32px 0 20px 0;
+  text-align: center;
+  box-shadow: 0 2px 16px rgba(44,108,223,0.12);
+  margin-bottom: 40px;
+  border-bottom-left-radius: 32px;
+  border-bottom-right-radius: 32px;
+  position: relative;
+  z-index: 2;
+}
+header h1 {
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 8px rgba(44,108,223,0.18);
+}
+header nav {
+  font-size: 1.1rem;
+  margin-top: 8px;
+}
+header nav a, header nav button {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 10px;
+  font-weight: 500;
+  transition: color 0.2s;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+header nav a:hover, header nav button:hover {
+  color: #ffe082;
+}
+footer {
+  background: linear-gradient(90deg, #2d6cdf 60%, #6a8dff 100%);
+  color: #fff;
+  text-align: center;
+  padding: 18px 0 12px 0;
+  position: fixed;
+  width: 100%;
+  bottom: 0;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  box-shadow: 0 -2px 16px rgba(44,108,223,0.10);
+  border-top-left-radius: 32px;
+  border-top-right-radius: 32px;
+}
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  margin: 0 40px 80px 40px;
+}
+.product-card {
+  background: rgba(255,255,255,0.85);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(44,108,223,0.13), 0 1.5px 8px rgba(44,108,223,0.08);
+  padding: 32px 24px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+  backdrop-filter: blur(2.5px);
+  border: 1.5px solid #e0e7ef;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.7s cubic-bezier(.39,.575,.56,1.000);
+}
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: -40px; left: -40px;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle, #e0e7ef 0%, #fff0 80%);
+  opacity: 0.5;
+  z-index: 0;
+}
+.product-card img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 16px rgba(44,108,223,0.13);
+  border: 2px solid #e0e7ef;
+  background: #f8fafc;
+  z-index: 1;
+}
+.product-card h2, .product-card h1 {
+  margin: 0 0 10px 0;
+  font-size: 1.5rem;
+  color: #2d6cdf;
+  z-index: 1;
+}
+.product-card p {
+  margin: 0 0 16px 0;
+  color: #444;
+  z-index: 1;
+}
+.product-card .price {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #1a4fa0;
+  margin-bottom: 14px;
+  z-index: 1;
+}
+.btn-main {
+  background: linear-gradient(90deg, #2d6cdf 60%, #6a8dff 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 28px;
+  font-size: 1.08rem;
+  cursor: pointer;
+  transition: background 0.18s, box-shadow 0.18s, transform 0.12s;
+  margin: 8px 0;
+  box-shadow: 0 2px 8px rgba(44,108,223,0.10);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  outline: none;
+}
+.btn-main:hover {
+  background: linear-gradient(90deg, #1a4fa0 60%, #2d6cdf 100%);
+  box-shadow: 0 4px 16px rgba(44,108,223,0.18);
+  transform: translateY(-2px) scale(1.04);
+}
+.search-bar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+  gap: 12px;
+}
+input[type="text"], input[type="search"] {
+  padding: 10px 16px;
+  border: 1.5px solid #b3c6e0;
+  border-radius: 8px;
+  font-size: 1.08rem;
+  background: #f8fafc;
+  transition: border 0.18s, box-shadow 0.18s;
+  box-shadow: 0 1px 4px rgba(44,108,223,0.06);
+}
+input[type="text"]:focus, input[type="search"]:focus {
+  border: 1.5px solid #2d6cdf;
+  outline: none;
+  box-shadow: 0 2px 8px rgba(44,108,223,0.13);
+}
+::-webkit-input-placeholder { color: #b3c6e0; }
+::-moz-placeholder { color: #b3c6e0; }
+:-ms-input-placeholder { color: #b3c6e0; }
+::placeholder { color: #b3c6e0; }
+/* Auth Card Styles */
+.fancy-auth-card {
+  background: rgba(255,255,255,0.95);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(44,108,223,0.13), 0 1.5px 8px rgba(44,108,223,0.08);
+  max-width: 400px;
+  margin: 48px auto 48px auto;
+  padding: 40px 32px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  animation: fadeInUp 0.7s cubic-bezier(.39,.575,.56,1.000);
+}
+.fancy-auth-icon {
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fancy-auth-card h2, .fancy-auth-card h1 {
+  margin: 0 0 10px 0;
+  font-size: 2rem;
+  color: #2d6cdf;
+  text-align: center;
+}
+.fancy-auth-desc {
+  color: #444;
+  margin-bottom: 18px;
+  text-align: center;
+  font-size: 1.08rem;
+}
+.fancy-auth-card form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.fancy-field {
+  width: 100%;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.fancy-field label {
+  font-weight: 500;
+  color: #2d6cdf;
+  margin-bottom: 4px;
+}
+.fancy-field input[type="email"],
+.fancy-field input[type="password"],
+.fancy-field input[type="text"] {
+  width: 100%;
+  display: block;
+  margin-top: 2px;
+  margin-bottom: 0;
+}
+.fancy-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin-top: 8px;
+}
+.fancy-auth-card .btn-main {
+  width: 100%;
+  font-size: 1.1rem;
+  padding: 12px 0;
+  margin: 0;
+  margin-top: 8px;
+}
+.fancy-auth-card .btn-main:hover {
+  background: linear-gradient(90deg, #1a4fa0 60%, #2d6cdf 100%);
+}
+.fancy-divider {
+  border: none;
+  border-top: 1.5px solid #e0e7ef;
+  margin: 16px 0 16px 0;
+  width: 100%;
+}
+.fancy-hint {
+  display: block;
+  color: #6a8dff;
+  font-size: 0.98rem;
+  margin-bottom: 6px;
+  margin-top: 2px;
+}
