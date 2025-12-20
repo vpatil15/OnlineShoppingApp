@@ -14,6 +14,6 @@ class AdminSessionsController < ApplicationController
 
   def destroy
     session[:admin] = nil
-    redirect_to books_path
+    redirect_to admin_login_path
   end
 end

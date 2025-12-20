@@ -1,5 +1,5 @@
 class BooksController < ApplicationController
-  before_action :authenticate_admin!, only: [ :new, :create, :edit, :update, :destroy ]
+  before_action :authenticate_admin!, only: [:new, :create, :edit, :update, :destroy]
 
   def index
     if params[:search].present?
@@ -47,6 +47,7 @@ class BooksController < ApplicationController
   end
 
   private
+
   def book_params
     params.require(:book).permit(:title, :author, :description, :price, :image_url)
   end
