@@ -11,7 +11,7 @@ Rails.application.routes.draw do
   post "add_to_cart/:id", to: "carts#add", as: :add_to_cart
   delete "remove_from_cart/:id", to: "carts#remove", as: :remove_from_cart
   get "cart", to: "carts#show", as: :cart
-  resources :orders, only: [:new, :create, :show, :index]
+  resources :orders, only: [ :new, :create, :show, :index ]
   get "my_orders", to: "orders#index", as: :my_orders
   get "admin", to: "admin#index", as: :admin
   get "admin/login", to: "admin_sessions#new", as: :admin_login

@@ -1,6 +1,6 @@
 class ItemsController < ApplicationController
   before_action :authenticate_admin!, only: [ :new, :create, :edit, :update, :destroy ]
-  before_action :find_item, only: [:show, :edit, :update, :destroy]
+  before_action :find_item, only: [ :show, :edit, :update, :destroy ]
 
   def index
     if params[:search].present?
