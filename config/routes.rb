@@ -8,6 +8,7 @@ Rails.application.routes.draw do
   get "items/destroy"
   root "items#index"
   resources :items
+  resources :books
   devise_for :users
   devise_for :admins
   devise_scope :user do
