@@ -2,17 +2,18 @@ require "test_helper"
 
 class OrdersControllerTest < ActionDispatch::IntegrationTest
   test "should get new" do
-    get orders_new_url
+    get new_order_url
     assert_response :success
   end
 
-  test "should get create" do
-    get orders_create_url
-    assert_response :success
+  # For create, use POST
+  test "should create order" do
+    post orders_url, params: { order: { name: "Test", email: "order@example.com", address: "123 St" } }
+    assert_response :redirect
   end
 
   test "should get show" do
-    get orders_show_url
+    get order_url(orders(:one))
     assert_response :success
   end
 end

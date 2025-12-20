@@ -2,37 +2,40 @@ require "test_helper"
 
 class ItemsControllerTest < ActionDispatch::IntegrationTest
   test "should get index" do
-    get items_index_url
+    get items_url
     assert_response :success
   end
 
   test "should get show" do
-    get items_show_url
+    get item_url(items(:one))
     assert_response :success
   end
 
   test "should get new" do
-    get items_new_url
+    get new_item_url
     assert_response :success
   end
 
-  test "should get create" do
-    get items_create_url
-    assert_response :success
+  # For create, use POST
+  test "should create item" do
+    post items_url, params: { item: { name: "Test Item", description: "desc", price: 1.0, image_url: "" } }
+    assert_response :redirect
   end
 
   test "should get edit" do
-    get items_edit_url
+    get edit_item_url(items(:one))
     assert_response :success
   end
 
-  test "should get update" do
-    get items_update_url
-    assert_response :success
+  # For update, use PATCH
+  test "should update item" do
+    patch item_url(items(:one)), params: { item: { name: "Updated" } }
+    assert_response :redirect
   end
 
-  test "should get destroy" do
-    get items_destroy_url
-    assert_response :success
+  # For destroy, use DELETE
+  test "should destroy item" do
+    delete item_url(items(:one))
+    assert_response :redirect
   end
 end
